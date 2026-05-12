@@ -1,0 +1,4 @@
+target,descripcion,n_total,n_positivos,prevalencia_no_ponderada,prevalencia_ponderada,sample_efectivo_ponderado,n_pos_2022,n_pos_2023,n_pos_2024,n_pos_2025
+vuln_any,no_calienta OR atraso_facturas (pobreza energetica amplia),110056,23035,0.2093,0.2225,16985248.6,5108,6495,5896,5536
+vuln_strict,no_calienta AND atraso_facturas (pobreza energetica estricta),110056,3738,0.034,0.0366,2794466.3,846,1096,944,852
+vuln_eurostat,"vhMATDEP==1 (privacion material EU-SILC, >=4 items)",110056,7809,0.071,0.0786,5997217.9,1736,2140,2012,1921

@@ -1,0 +1,1221 @@
+%% =============================================================================
+%% Targeting Energy Poverty: Structural Predictors versus Income Thresholds
+%% in Spain's Social Electricity Bonus
+%%
+%% Author: Carlo Vilches (Universitat de Barcelona)
+%% Submitted to: Energy Policy
+%% Class: elsarticle (Elsevier), preprint mode, single column
+%% =============================================================================
+
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\sisetup{group-separator={,},group-minimum-digits=4,detect-weight=true}
+
+\journal{Energy Policy}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Targeting Energy Poverty: Structural Predictors versus Income
+Thresholds in Spain's Social Electricity Bonus}
+
+\author[ub]{Carlo Vilches\corref{cor1}}
+\ead{cvilchce15@alumnes.ub.edu}
+\cortext[cor1]{Corresponding author.}
+\affiliation[ub]{organization={Universitat de Barcelona},
+                 addressline={Av.\ Diagonal 690},
+                 postcode={08034}, city={Barcelona}, country={Spain}}
+
+\begin{abstract}
+Spain reports the highest share of households unable to keep their home
+adequately warm in the European Union (20.7\% in 2023, EU-SILC). The Bono
+Social El\'ectrico (BSE) is the country's main policy response, reaching
+1.73 million households at a public cost of about \euro{}516 million in
+2026; yet ex-post evaluations consistently document modest welfare effects
+and substantial mis-targeting. Existing studies attribute this gap to
+both incomplete take-up and a categorical eligibility design that
+includes households without an income test. We provide the first
+\emph{ex-ante} micro\-simulation of alternative eligibility rules using
+the Spanish Survey on Income and Living Conditions (ECV) editions
+2022--2025 ($n=\num{110056}$ households). The methodological pivot is to
+define energy vulnerability through \emph{observed deprivation} (the
+indicators HH050 on inability to maintain adequate temperature and HS021
+on arrears with utility bills), keeping the target conceptually
+independent of household income and breaking the tautology that has
+limited previous proxy-means tests of the BSE. We compare a structural
+proxy-means test estimated by L2-penalised logit on 13 administratively
+observable predictors against pure income ranking under a fixed budget
+that exactly covers the vulnerable population. Bootstrap inference (1\,000
+non-parametric replicates, weighted by survey weights) shows that the
+proxy-means test improves coverage of self-reported energy-poor
+households by $+5.8$ percentage points and inclusion error falls by 5
+percentage points, with non-overlapping 95\% confidence intervals; the
+gain rises to $+7.9$ percentage points against the EU-SILC official
+material deprivation indicator. A French-style energy-effort indicator
+(expenditure-to-income above 10\%) collapses from 9.5\% to 1.2\%
+prevalence between 2022 and 2025, driven by wholesale electricity-price
+volatility---a methodological warning for multi-year studies relying on
+ratio-based definitions of energy poverty.
+\end{abstract}
+
+\begin{keyword}
+energy poverty \sep social tariffs \sep proxy means test \sep targeting
+\sep Spain \sep microsimulation
+\JEL I38 \sep Q48 \sep D63 \sep H53
+\end{keyword}
+
+\end{frontmatter}
+
+% =============================================================================
+\section{Introduction}
+% =============================================================================
+
+In 2023, 20.7\% of Spanish households reported being unable to keep their
+home adequately warm during the cold season, the highest share in the
+European Union and roughly twice the EU-27 average
+\citep{eurostat2024,epah2023}. The figure has nearly tripled since 2019,
+driven by the post-pandemic energy-price shock, the war-induced spike in
+wholesale electricity markets, and the secular erosion of disposable
+income for the lowest deciles. Energy poverty has thus become not only a
+distributional concern but a measurable health and education externality
+\citep{llorca2020,bouzarovski2018}.
+
+Spain's principal policy response is the Bono Social El\'ectrico (BSE), a
+percentage discount on the regulated electricity tariff (PVPC) directed
+at three categories of vulnerable consumers and financed through a
+sectoral cross-subsidy paid by all retail suppliers
+\citep{rdl62009,rd8972017,rdl182022}. As of 2026 the programme covers
+about 1.73 million households at a public cost of approximately \euro{}516
+million per year. Despite its institutional centrality, four independent
+ex-post evaluations published since 2021 converge on a sober diagnostic.
+\citet{garcia2021} estimate small effects on energy poverty headcount.
+\citet{bagnoli2022} find a near-zero own-price elasticity of electricity
+demand among recipients, implying that the discount operates de facto as
+an income transfer rather than a corrective subsidy. \citet{cadaval2022}
+document a non-progressive incidence by income decile, and
+\citet{llorca2025} show that welfare gains, while positive, are
+concentrated on a minority of the eligible pool. Two complementary lines
+of evidence locate the source of the under\-performance. \citet{collado2024}
+show that the BSE reaches only about 24.5\% of the income-vulnerable
+population (households below the 30th percentile of equivalised
+disposable income), and \citet{rodriguez2026} estimates the take-up
+rate at just 51.6\% of those who would qualify if they applied.
+A second, often overlooked critique concerns inappropriate inclusion: 26.3\%
+of current beneficiaries qualify only through the categorical
+\textit{familia numerosa} channel, and 62.7\% of those do not satisfy any
+income criterion---i.e., the BSE supports a substantial number of
+high-income large families while missing low-income childless
+pensioners.
+
+These two failures---under-coverage of the energy-poor and over-inclusion
+of the non-poor---are usually treated as administrative-process
+problems. We argue instead that they are largely a consequence of the
+\emph{eligibility rule itself}. The current BSE combines an income test
+based on the IPREM reference and three categorical channels (large
+family, minimum-pension recipient, severe vulnerability). Income is
+neither necessary (the categorical channels override it) nor sufficient
+(non-take-up is high), and the categorical channels were not designed to
+correlate with energy poverty. The legacy design reflects the
+historical evolution of the instrument: its original 2009 incarnation
+was a flat tariff cap for households below a consumption threshold,
+its 2017 reform introduced the IPREM-based income test alongside the
+\textit{familia numerosa} channel, and the 2022 emergency reform added
+the severe-vulnerability category and recalibrated the discount levels.
+At no point in this evolution was the categorical structure validated
+against an empirical measure of energy poverty; it was inherited from
+adjacent welfare programmes designed for different purposes (family
+benefits, contributory pensions) and stitched onto the energy-policy
+instrument as a proxy for need. The natural counterfactual question
+follows: \emph{can a structural proxy-means test that omits income as a
+predictor improve targeting accuracy relative to the simplest
+income-based rule, holding the budget constant?}
+
+Answering that question requires a methodological choice that has limited
+the existing Spanish literature. Prior microsimulation work has typically
+defined the target as ``vulnerable household'' using an income threshold
+(e.g., below the 30th percentile of equivalised income), and then
+estimated a proxy-means test (PMT) on the same data. Because the most
+informative predictors of low income are themselves income-correlated,
+such an exercise is largely tautological: the PMT is asked to learn the
+cut-off used to define the dependent variable. We avoid this circularity
+by defining vulnerability through the two ECV indicators that capture
+\emph{observed} energy deprivation: HH050, on inability to maintain
+adequate temperature, and HS021, on arrears with utility bills. We
+construct a primary target (\texttt{vuln\_any}, $\approx$22\% prevalence,
+broad), a strict intersection (\texttt{vuln\_strict}, $\approx$3.6\%), and
+the official EU-SILC material-deprivation flag (\texttt{vuln\_eurostat},
+$\approx$7.5\%). The PMT is trained against \texttt{vuln\_any} only;
+\texttt{vuln\_strict} and \texttt{vuln\_eurostat} are used purely as
+out-of-target evaluation benchmarks. Income is excluded by construction
+from the predictor set, together with any current-bonus marker and any
+component of the targets.
+
+This paper makes three contributions. First, it provides the first
+ex-ante microsimulation of alternative BSE eligibility rules using the
+four most recent ECV editions ($n=\num{110056}$ households). Second,
+the use of targets that are conceptually independent of the predictor
+set delivers a clean test of whether structural information beyond
+income carries marginal value for targeting. Third, we report a
+secondary methodological finding on the temporal instability of the
+French-style energy-effort indicator (expenditure over income above
+10\%) under wholesale-price shocks, with implications for any
+multi-year evaluation that relies on ratio-based definitions of energy
+poverty.
+
+The headline result is that a logit PMT estimated on 13 structural
+predictors raises coverage of self-reported energy-poor households from
+33.5\% to 39.3\% under the same budget, with non-overlapping 95\%
+bootstrap confidence intervals; inclusion error falls by 5 percentage
+points and exclusion error by 5.8 percentage points. The gain
+generalises to the official EU-SILC indicator ($+7.9$ pp coverage,
+again with non-overlapping intervals) and is robust to the specification
+of the per-household cost. The implication for policy is measured rather
+than transformative: the marginal information content of structural
+predictors is real but bounded by the underlying noise of the targets, so
+we recommend complementing---not replacing---the income test with
+structural variables (education, labour-market status, dwelling type)
+that already exist in administrative registers cross-walked with AEAT
+income data.
+
+The remainder of the paper is organised as follows. Section~\ref{sec:back}
+reviews the literature on energy-poverty measurement, the BSE
+institutional design, the targeting trade-off in social transfers, and
+positions our contribution. Section~\ref{sec:data} describes the ECV
+sample, the construction of the energy-poverty targets, and the
+predictor set. Section~\ref{sec:method} sets out the two competing
+selection rules, the budget calibration, the metrics, the temporal
+split, and the bootstrap procedure. Section~\ref{sec:results} reports the
+main result and four sensitivity exercises. Section~\ref{sec:disc}
+discusses policy implications, limitations, and the international
+context. Section~\ref{sec:conc} concludes.
+
+% =============================================================================
+\section{Background}\label{sec:back}
+% =============================================================================
+
+\subsection{Energy poverty: concept, measurement, and prevalence in Spain}
+
+The economics literature on energy poverty has converged on a
+multidimensional view that breaks with the early single-indicator
+proposals. \citet{boardman2010} formalised the original ``10\% rule''
+(a household is fuel-poor when energy expenditure exceeds 10\% of
+disposable income), which underlies the French Ch\`eque \'Energie design.
+\citet{hills2012} reframed the concept around the joint occurrence of
+high energy needs and low residual income (the ``Low Income, High Costs''
+indicator), and \citet{bouzarovski2018} embedded it in a broader
+infrastructural and capability framework. The European Union has
+gradually formalised this multidimensionality through Directive (EU)
+2023/1791 \citep{eu2023dir} and the Energy Poverty Advisory Hub
+indicators \citep{epah2023}, which combine four primary measures: arrears
+on utility bills (2M), high energy expenditure share (HEP), inadequate
+indoor temperature, and a hidden-energy-poverty indicator based on
+abnormally low expenditure.
+
+Crucially, these four indicators exhibit only modest pairwise overlap.
+A household reporting inability to keep its home warm (HH050) may not
+have utility arrears (HS021), and vice versa; the EPAH dashboard
+documents that fewer than one in five energy-poor households appear in
+all four indicators simultaneously. For Spain, the temperature indicator
+has risen sharply over the past five years: from 7.6\% in 2019 to
+20.7\% in 2023 \citep{eurostat2024}. The arrears indicator (HS021) has
+followed a similar but less pronounced trajectory, while the
+expenditure-share indicator has moved in the opposite direction since
+the post-2022 normalisation of wholesale prices, an asymmetry to which
+we return in Section~\ref{sec:tee}. Determinants studies
+\citep{costa2019,llorca2020} consistently identify household head's
+unemployment status (with marginal effects on the order of 9 percentage
+points), single-parent and large-family structures, dwellings built
+before 1980, and the southern peninsular and Canary Islands geography
+as primary risk factors. The fact that several of these structural
+correlates are administratively observable, while household
+self-reports of deprivation are not, is the empirical motivation for
+asking whether a model trained on the former can recover the latter
+with sufficient accuracy to inform a targeting rule.
+
+The Hills review for the United Kingdom \citep{hills2012} reframed the
+debate in two important ways that have shaped subsequent European
+practice. First, it abandoned the single 10\% rule in favour of a
+two-dimensional indicator (Low Income, High Costs) that captures the
+joint occurrence of being income-poor and facing above-median energy
+costs; this protected the indicator from being mechanically driven by
+either income growth or price shocks alone. Second, it argued for a
+``required spend'' rather than ``actual spend'' approach: households
+that under-consume energy (the ``hidden'' energy poor) should be
+counted as energy-poor even when their bill is low. Both shifts have
+counterparts in the EPAH dashboard, which combines a high-expenditure
+indicator (HEP) with a hidden-poverty indicator (M/2). The Spanish
+ENPE 2026--2030 \citep{miteco2025} formally adopts a four-indicator
+framework aligned with EPAH but does not specify the operational
+weight assigned to each indicator in policy targeting, which is
+precisely the gap that the present microsimulation tries to inform.
+
+\subsection{The Bono Social El\'ectrico: institutional design and known failures}\label{sec:bse}
+
+Created by Royal Decree-Law 6/2009 \citep{rdl62009} in the aftermath of
+the financial crisis and substantially redesigned by Royal Decree
+897/2017 \citep{rd8972017} and Royal Decree-Law 18/2022
+\citep{rdl182022}, the BSE is structured around three categories of
+beneficiaries with discounts of 65\%, 80\%, and 100\% (consumidor
+vulnerable, vulnerable severo, vulnerable en riesgo de exclusi\'on).
+Eligibility combines an income test calibrated against the IPREM
+(\textit{Indicador P\'ublico de Renta de Efectos M\'ultiples}, \euro{}600
+in 2024 monthly base) with three categorical channels: \textit{familia
+numerosa} (large families with three or more children, automatically
+eligible without income test), recipients of the minimum living-income
+benefit (IMV), and recipients of minimum-level pensions. The discount
+applies to the regulated electricity tariff (PVPC) up to a per-category
+consumption cap. Financing is sectoral: retail suppliers contribute
+in shares fixed by law (currently 41.14\%, 48.20\%, 8.02\%, 1.89\% and
+0.75\% for the largest five vertical groups), with a per-contract
+surcharge of approximately \euro{}4.65 per year that is ultimately passed
+through to non-beneficiary consumers.
+
+Two structural failures are documented in the empirical literature. The
+first is incomplete take-up. \citet{collado2024} estimate that the BSE
+reaches only about 24.5\% of households below the 30th percentile of
+equivalised disposable income; \citet{rodriguez2026} refines this by
+restricting the denominator to households that would qualify under any of
+the formal channels and obtains a 51.6\% take-up rate. Both figures imply
+that roughly half of the eligible population remains without coverage.
+The second failure is over-inclusion through the \textit{familia
+numerosa} channel: 26.3\% of current beneficiaries qualify only through
+this category, and 62.7\% of those do not satisfy any income criterion
+\citep{collado2024}. The combined effect is a programme whose
+beneficiary list overlaps weakly with the population it nominally
+targets.
+
+The four ex-post evaluations of the post-2017 BSE design converge on a
+modest welfare diagnostic. \citet{garcia2021} use a difference-in-
+differences design and report a small reduction in self-reported energy
+poverty. \citet{bagnoli2022} estimate a near-zero own-price elasticity of
+electricity demand among beneficiaries; the implication is striking:
+because behavioural responses are nil, the discount operates de facto as
+an income transfer channelled through the electricity bill, which would
+make a direct cash transfer of equal cost equally effective and free of
+distortion at the margin where the BSE operates---an argument anticipated
+in classical public-finance theory \citep{atkinsonstiglitz1980,imf2013}.
+\citet{cadaval2022} document that the redistributive impact, while
+positive, is non-monotonic across income deciles, with the third and
+fourth deciles benefiting more than the first two. \citet{llorca2025}
+combine welfare and distributional analysis at the EPRG and find positive
+but bounded gains, again with strong heterogeneity across the eligible
+pool. The convergent message of these studies is that the under-performance
+of the BSE is primarily a problem of \emph{design}---both of the
+eligibility rule and of the application process---rather than of the
+discount magnitude or the financing mechanism.
+
+\subsection{Targeting under budget constraints: theory and evidence}
+
+The classical public-finance result on the choice between price subsidies
+and direct transfers \citep{atkinsonstiglitz1980} establishes that, when
+individual characteristics are observable and observable transfers are
+feasible, direct cash transfers weakly dominate price subsidies on
+efficiency grounds. \citet{borenstein2012} extends this argument to
+nonlinear electricity pricing in the U.S.\ context and shows that the
+redistributive impact of block tariffs is weaker than commonly assumed
+once the joint distribution of consumption and income is taken into
+account. The empirical relevance for the BSE is direct: the
+\citet{bagnoli2022} finding of a near-zero behavioural response means
+that the efficiency loss from the price-subsidy form is small at the
+relevant margin, but it also means that the choice of \emph{whom} to
+include is the only meaningful policy lever.
+
+Targeting itself involves a well-known trade-off between exclusion error
+(low-income households omitted) and inclusion error (high-income
+households included), studied in depth in the developing-country
+literature on conditional cash transfers \citep{coady2004,brown2018}.
+Proxy-means testing has emerged as the standard compromise between a
+strict means test (administratively expensive and prone to high
+non-take-up) and a categorical rule (cheap but blunt). \citet{brown2018}
+caution against over-claims for PMTs in low-income settings: when the
+target is poverty itself, defined by income, the PMT is being asked to
+forecast the very variable that defines the target, and its accuracy is
+bounded by the predictability of income from observable characteristics.
+The Spanish case is more favourable to PMTs precisely because we shift
+the target away from income and onto observed energy deprivation: the
+PMT is no longer in competition with a perfect income-based oracle, and
+its information content is genuinely additional.
+
+International experience reinforces both points. France's Ch\`eque
+\'Energie, structured around a single income criterion (the \emph{revenu
+fiscal de r\'ef\'erence} per consumption unit), has been audited by the
+\citet{courdescomptes2022}, which reports approximately 50\% inclusion of
+the vulnerable population and 25\% of the budget reaching households that
+do not strictly qualify. \citet{anquetin2026} estimates that 34.6\% of
+the gap is attributable to administrative friction (non-take-up among
+eligible households who never apply) rather than to statistical
+mistargeting. The lesson for Spain is that even a clean single-criterion
+income rule does not, by itself, resolve the targeting problem when the
+underlying target diverges from income.
+
+A second strand of the targeting literature relevant for the Spanish
+case is the analysis of price subsidies in energy markets specifically.
+\citet{borenstein2012} studies nonlinear electricity tariffs (block
+rates) in California and finds that their redistributive incidence is
+weaker than commonly assumed once the joint distribution of household
+size, income, and consumption is taken into account: the second
+inframarginal block tends to cover a substantial share of high-income
+households as well as low-income ones, eroding the progressivity of
+the design. The implication for the BSE is direct: a flat percentage
+discount on a regulated tariff, applied to households selected by an
+imperfect rule, has no mechanism to recover progressivity within the
+selected population if the selection itself is noisy. The
+\citet{cadaval2022} finding that the BSE incidence is non-monotonic
+across income deciles in Spain is consistent with this prediction.
+
+The IMF's review of energy subsidy reforms \citep{imf2013} provides a
+useful global benchmark. Across more than a dozen reform episodes, the
+review concludes that universal price subsidies are typically
+regressive in incidence and that targeted compensation through
+direct transfers is the dominant alternative, conditional on
+administrative capacity to identify the target population. Where that
+capacity is constrained, hybrid designs (a moderate price subsidy
+combined with a structural-PMT screen) tend to outperform either pure
+form. Spain's BSE sits closer to the universal end of this spectrum
+than the IMF benchmark would recommend, primarily because the
+categorical channels effectively waive the income test for a
+sub-population that does not, on average, satisfy it.
+
+\subsection{Contribution to the literature}
+
+The four published evaluations of the BSE
+(\citealp{garcia2021,bagnoli2022,cadaval2022,llorca2025}) are all
+ex-post: they take the existing eligibility rule as given and study the
+realised effects on the population that actually receives the discount.
+They do not address the counter\-factual of what would happen if the
+eligibility rule itself were redesigned. \citet{collado2024} and
+\citet{rodriguez2026} characterise the targeting failures of the current
+rule but do not estimate alternative rules. The Spanish National
+Energy-Poverty Strategy (ENPE 2026--2030, MITECO 2025) calls for
+``improved targeting'' as a guiding principle but does not provide a
+quantitative basis for choosing one rule over another. This paper fills
+that gap with three deliberate methodological choices: an ex-ante
+counterfactual frame, targets defined independently of the predictor set
+to avoid tautology, and a budget calibration that makes the comparison
+across rules invariant to the cost specification.
+
+% =============================================================================
+\section{Data}\label{sec:data}
+% =============================================================================
+
+\subsection{Source and sample}
+
+The data source is the Spanish Survey on Income and Living Conditions
+(\textit{Encuesta de Condiciones de Vida}, ECV), the national component
+of the EU-SILC framework, conducted annually by the National Statistics
+Institute \citep{ine2025ecv}. We use the four most recent cross-sectional
+editions, 2022 to 2025 (with reference years 2021 to 2024). The
+harmonised household panel contains $n=\num{110056}$ households after
+applying three mandatory filters: positive sample weight (DB090), strictly
+positive net disposable household income (HY020), and strictly positive
+modified-OECD consumption units (HX240). The combined filtering removes
+fewer than 0.61\% of households per edition, dominated by the HY020
+restriction. The ECV cross-sectional design under Base 2013 does not
+expose a public persistent household identifier, which conditions the
+choice of validation strategy in Section~\ref{sec:method}.
+
+Sample weights (DB090) are population-grossed by INE methodology and we
+use them throughout for descriptive statistics, target prevalence, model
+fitting, and metric computation. Cross-edition harmonisation was
+non-trivial in one technical respect: ECV 2022 was distributed in
+fixed-width CSV with whitespace padding, whereas the 2023--2025 editions
+use clean tab-separated numeric format. Three categorical predictors
+(PE041 educational attainment, PL032 self-defined activity status, RB280
+country of birth) appeared with inconsistent dtypes across editions and
+required normalisation through string-stripping, numeric coercion, and
+casting to a common nullable-integer string representation. Without this
+normalisation, a one-hot encoder would treat the same categorical level
+as distinct categories across editions, contaminating the model with an
+edition fixed effect.
+
+\subsection{Defining energy vulnerability}
+
+We construct three binary energy-vulnerability targets from the ECV
+indicators that capture observed deprivation. The hierarchy is decided
+ex ante and reflects the role each target plays in the analysis.
+
+\textit{Primary target (\texttt{vuln\_any}).} A household is classified
+as energy-vulnerable in the broad sense if either HH050 equals 2 (the
+respondent reports inability to keep the home adequately warm) or HS021
+takes value 1 or 2 (one or several arrears with utility, mortgage, or
+rental bills in the previous twelve months). The disjunction follows the
+European Energy Poverty Advisory Hub guidance \citep{epah2023} and yields
+a sample-weighted prevalence of 21--25\% across editions, broadly
+consistent with the headline national figure of 20.7\% reported by
+Eurostat for the temperature dimension alone.
+
+\textit{Internal robustness target (\texttt{vuln\_strict}).} The
+intersection of the same two indicators, capturing households reporting
+both temperature deprivation and bill arrears. This target identifies
+the most acute cases and has a sample-weighted prevalence of 3.6\% in
+2022--2024, dropping to 2.9\% in the 2025 test edition. Its purpose is
+to test whether the relative ranking of the selection rules survives
+when the target is much rarer.
+
+\textit{External robustness target (\texttt{vuln\_eurostat}).} The
+official EU-SILC material-deprivation indicator vhMATDEP, equal to 1
+when the household experiences four or more out of nine deprivation
+items including the three energy-related ones. Prevalence is 7.4\% in
+the 2025 test edition. This target is used purely for evaluation: no
+PMT is trained on it, allowing us to test whether the model trained on
+\texttt{vuln\_any} generalises to a target with non-trivial conceptual
+distance.
+
+A critical property of all three targets is their conceptual independence
+from household income. The PMT predictor set, described next, contains no
+income variable, no derivative of income, and no marker of current bonus
+receipt. This breaks the methodological tautology that has limited
+previous proxy-means tests of the BSE, where the target was an
+income-defined poverty indicator and the most informative predictors
+were themselves income-correlated.
+
+\subsection{Predictors}
+
+The predictor set consists of 13 administratively observable variables.
+Five are numeric: age of the household reference person, number of
+minors in the household, number of household members aged 65 or over,
+total household size (HX040), and dwelling vintage (HH030). Eight are
+categorical: tenure regime (HH021), a five-zone macro-CCAA aggregate
+constructed from DB040 to control cardinality, sex of the household
+reference person, household typology (HX060), urbanisation level
+(DB100), educational attainment of the reference person (PE041, ISCED
+levels), self-defined main activity status of the reference person
+(PL032), and household country of birth (RB280).
+
+The choice of variables follows a single criterion: each must be
+recoverable from existing administrative registers (educational
+attainment from the municipal padr\'on, activity status from Social
+Security records, dwelling vintage from cadastral data) and therefore
+verifiable at the application stage of the BSE without imposing
+additional self-reporting burden on the applicant. Variables explicitly
+excluded by design include any income measure (HY020, HY010, HY050N,
+HY080N), any income-derived construct (equivalised income, decile,
+income-defined vulnerability), the current bonus marker HS022, and the
+components of the three targets (HH050, HS021, vhMATDEP).
+
+The substantive rationale for each predictor follows directly from the
+determinants literature on Spanish energy poverty. Household-head age
+captures the well-documented age gradient at the two extremes (young
+households exposed to precarious labour-market positions and elderly
+households exposed to fixed-income squeeze). The two count variables
+\textit{n\_minors} and \textit{n\_mayores\_65} jointly approximate the
+demographic dependency structure of the household, a primary risk
+factor in \citet{costa2019}. Total household size (HX040) controls for
+scale economies in heating; dwelling vintage (HH030) approximates the
+thermal-envelope quality, with pre-1980 dwellings consistently
+identified as risk factors for inadequate temperature. Tenure regime
+(HH021) captures the well-known gap between owner-occupiers (with
+incentive to invest in efficiency) and tenants (without). The
+five-zone macro-CCAA aggregate ccaa\_zona, constructed from DB040,
+controls for climate and labour-market geography while keeping the
+cardinality manageable for the one-hot encoder. Educational attainment
+(PE041 in ISCED levels) and self-defined activity status (PL032)
+together capture the human-capital and labour-market position of the
+household reference person; \citet{costa2019} report that the
+unemployment dummy alone explains a 9-percentage-point marginal
+increase in the probability of energy poverty. Country of birth
+(RB280, three-level: Spain, EU, rest of world) captures a residual
+dimension associated with documentation friction and integration
+profile. The cross-edition normalisation of these three categorical
+predictors, described above, is essential to ensure that a one-hot
+encoder treats the same level identically across editions and does not
+inadvertently learn an edition fixed effect.
+
+% =============================================================================
+\section{Methodology}\label{sec:method}
+% =============================================================================
+
+We compare two competing selection rules under a fixed budget.
+
+\textbf{Rule R1 (income).} Households are ranked by equivalised
+disposable income $y_i = \mathrm{HY020}_i / \mathrm{HX240}_i$ in
+ascending order and selected greedily until the cumulative
+weighted cost exhausts the budget. This is the simplest possible
+income-based rule and approximates the spirit of pure means-tested
+targeting under perfect take-up.
+
+\textbf{Rule R2 (PMT).} A logistic regression with $\ell_2$
+regularisation and shrinkage parameter $C=0.5$ is estimated on the
+training sample, with sample weights DB090 supplied to the optimiser.
+Numeric predictors are standardised; categorical predictors enter
+through one-hot encoding with handling of unknown categories at test
+time. For each household in the test set the model produces a predicted
+probability of belonging to \texttt{vuln\_any}; households are ranked in
+descending order of this probability and selected greedily under the
+same budget rule.
+
+The budget for evaluation against target $t \in \{\texttt{any},
+\texttt{strict}, \texttt{eurostat}\}$ is calibrated as
+\begin{equation}
+B_t \;=\; \sum_i w_i \, c_i \, \mathbf{1}\{y^t_i = 1\},
+\end{equation}
+where $w_i$ is the sample weight, $c_i$ the per-household cost and
+$y^t_i$ the binary target. By construction $B_t$ exactly covers the
+target population at the heterogeneous-cost specification, so a hypothetical
+oracle that selected only true positives would achieve EI $=$ EE $=0$.
+Budgets in the 2025 test edition are
+$B_{\texttt{any}}=\,$\euro{}\num{353562891}, $B_{\texttt{strict}}=\,$\euro{}\num{59236833}, and
+$B_{\texttt{eurostat}}=\,$\euro{}\num{127724933}.
+
+The per-household cost $c_i$ in the heterogeneous specification (option b,
+the default) is computed from the BSE statutory framework:
+\[
+c_i \;=\; \min\bigl(q(\mathrm{HX040}_i),\, T(\mathrm{cat}_i,\, n^{\text{minors}}_i)\bigr) \cdot d(\mathrm{cat}_i,\,\tau) \cdot p(\tau),
+\]
+where $q(\cdot)$ is annual electricity consumption estimated from
+household size using a linear consumption-by-member rule
+(\citealp{miteco2025} balance), $T(\cdot,\cdot)$ is the per-category
+subsidisable cap from RD 897/2017 \citep{rd8972017}, $d(\cdot,\tau)$ is
+the percentage discount applicable in year $\tau$, and $p(\tau)$ is the
+average annual PVPC price. As a robustness check we also report the
+uniform-cost specification (option a),
+$c^{\text{uniform}}_t = B_t / N^{\text{pop}}_t$, in which every household
+in the test set is assumed to consume the average per-recipient cost of
+the population covered by $B_t$. The two specifications differ in their
+treatment of dispersion in household-level subsidy cost; we show in
+Section~\ref{sec:cost} that the qualitative ranking of the rules is
+invariant to this choice.
+
+\textbf{Metrics.} For each rule we compute three sample-weighted
+measures on the test set: inclusion error
+$\mathrm{EI} = \sum w_i \mathbf{1}\{s_i=1, y^t_i=0\} / \sum w_i \mathbf{1}\{s_i=1\}$,
+exclusion error
+$\mathrm{EE} = \sum w_i \mathbf{1}\{s_i=0, y^t_i=1\} / \sum w_i \mathbf{1}\{y^t_i=1\}$,
+and coverage $\mathrm{Cov} = 1 - \mathrm{EE}$, where $s_i$ is the
+binary selection indicator. We also report the cross-target weighted
+ROC-AUC of each model.
+
+\textbf{Temporal split.} We use editions 2022, 2023, and 2024 as the
+training pool ($n_{\text{train}}=\num{80838}$) and edition 2025 as the
+test set ($n_{\text{test}}=\num{29218}$). The choice of a temporal split
+over a cross-validated split mitigates---without eliminating---the
+leakage induced by the rotating-panel structure of the ECV: roughly
+three quarters of the 2025 households were also surveyed in the
+preceding edition, and the public micro-data does not expose a
+persistent household identifier that would allow group-based
+cross-validation. This is a known limitation of the Base 2013 release
+and we discuss it in Section~\ref{sec:limits}.
+
+\textbf{Bootstrap inference.} For each scenario (a target--rule--cost
+combination), we obtain point estimates on the full test set and 95\%
+confidence intervals through 1\,000 non-parametric bootstrap replicates
+of the test sample with replacement, weighted by DB090, following the
+classical formulation of \citet{efron1979}. The budget is held at its
+full-sample value across replicates so that the bootstrap captures
+variability in the metrics rather than in the budget. The
+pseudo-random sequence is seeded at 2024 for full reproducibility.
+Out-of-fold AUC during model training uses 5-fold stratified
+cross-validation within the training pool. We rely on the percentile
+method for the construction of the confidence intervals, which has the
+advantages of being transformation-respecting and robust to
+non-normality of the bootstrap distribution; for the metrics analysed
+here the bootstrap distributions were visually symmetric and the
+percentile and BCa methods would yield indistinguishable intervals at
+the available sample sizes.
+
+The numerical implementation uses the \texttt{scikit-learn}
+\citep{pedregosa2011} pipeline of \texttt{StandardScaler} for numeric
+features, \texttt{OneHotEncoder} with \texttt{handle\_unknown=ignore}
+for categoricals (which gracefully handles any test-set category
+absent from training), and \texttt{LogisticRegression} with the
+\texttt{lbfgs} solver, \texttt{max\_iter}=2000, and the sample
+weights passed to the optimiser via the standard \texttt{sample\_weight}
+argument. Numeric features with missing values are imputed at the
+train-set median; categorical features with missing values receive a
+``missing'' level that the one-hot encoder treats as a regular
+category. The shrinkage parameter $C=0.5$ was selected ex ante on the
+basis of pilot stability checks and is not tuned on the test set.
+
+The greedy selection step requires a sort of the test sample by score
+and a cumulative sum of population-weighted costs; the cut-off is the
+largest index for which the cumulative cost does not exceed the
+budget. We use \texttt{numpy.argsort} with \texttt{kind=mergesort} to
+ensure stable ordering and avoid spurious sensitivity of the cut-off
+to floating-point ties. For the income rule the sort is in ascending
+order (lowest income first); for the PMT rule the sort is in descending
+order of predicted probability (highest predicted vulnerability first).
+
+% =============================================================================
+\section{Results}\label{sec:results}
+% =============================================================================
+
+\subsection{Main result: PMT versus income on \texttt{vuln\_any}}\label{sec:main}
+
+Table~\ref{tab:main} reports the central comparison of the paper:
+selection by equivalised income against selection by the structural PMT,
+both evaluated against the broad self-reported energy-poverty target
+\texttt{vuln\_any} on the 2025 test edition under the heterogeneous-cost
+specification.
+
+\begin{table}[t]
+\centering
+\caption{Main result: PMT versus income on \texttt{vuln\_any} (test 2025,
+heterogeneous cost). Sample-weighted percentages with 95\% bootstrap
+confidence intervals from 1\,000 replicates.}\label{tab:main}
+\small
+\begin{tabular}{lccc}
+\toprule
+Selection rule & EI [95\% CI] & EE [95\% CI] & Coverage [95\% CI] \\
+\midrule
+Income, ascending      & 63.4 [61.5, 65.2] & 66.5 [64.9, 68.1] & 33.5 [31.9, 35.1] \\
+Structural PMT (logit) & \textbf{58.4 [56.2, 60.4]} & \textbf{60.7 [59.1, 62.4]} & \textbf{39.3 [37.6, 40.9]} \\
+\midrule
+$\Delta$ (PMT $-$ Income) & $-5.0$ pp $^{\ast}$ & $-5.8$ pp $^{\ast}$ & $+5.8$ pp $^{\ast}$ \\
+\bottomrule
+\end{tabular}
+\medskip\\
+\footnotesize Note: $^{\ast}$ indicates non-overlapping 95\%
+confidence intervals between rules.
+\end{table}
+
+The PMT improves coverage of self-reported energy-poor households by
+5.8 percentage points relative to the income rule (from 33.5\% to
+39.3\%) and reduces inclusion error by 5.0 percentage points (from
+63.4\% to 58.4\%). The 95\% confidence intervals do not overlap on any
+of the three metrics, providing strong evidence that the improvement is
+statistically distinguishable from sampling noise. The magnitude is
+economically meaningful: applied to the 2025 BSE budget envelope of
+approximately \euro{}516 million, the additional 5.8 pp coverage
+corresponds in scale to several hundred thousand additional households
+identified as genuinely energy-poor under the same disbursement.
+
+The training-pool 5-fold cross-validation AUC of the PMT against
+\texttt{vuln\_any} is 0.712, and the test-set AUC against the same target
+is 0.714, indicating that the model generalises across editions without
+overfitting. The proximity of OOF and test AUCs is notable given that
+the temporal split places the test edition outside the training
+distribution.
+
+\subsection{Quadrant figure}\label{sec:quadrant}
+
+Figure~\ref{fig:quadrant} visualises seven scenarios in the EI--EE
+plane: the income and PMT selection rules evaluated against each of the
+three targets, and an additional PMT trained on the strict target. Each
+point is annotated with its 95\% confidence interval as horizontal and
+vertical error bars.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{../output/figuras/fig2_ei_ee_quadrant.png}
+\caption{EI--EE quadrant: targeting under fixed budget on the 2025 test
+edition (heterogeneous cost). Lower-left is better. Filled circles
+denote evaluation against \texttt{vuln\_any}; hollow circles denote
+\texttt{vuln\_strict}; star markers denote \texttt{vuln\_eurostat}. Red
+markers correspond to the income rule; blue markers correspond to the
+PMT trained on \texttt{vuln\_any}; the grey marker corresponds to the
+PMT trained on \texttt{vuln\_strict}. Bars are 95\% bootstrap confidence
+intervals (1\,000 replicates). Source: ECV (INE), own elaboration.}
+\label{fig:quadrant}
+\end{figure}
+
+The visual signature of the result is unambiguous: for every target
+evaluated, the PMT-based point lies strictly to the south-west of the
+corresponding income-based point, dominating it in both inclusion and
+exclusion error simultaneously. The horizontal distance is largest for
+the EU-SILC target (PMT improves EI by approximately 9 percentage
+points), and the vertical distance is largest also for the EU-SILC
+target (EE improvement of 8 percentage points). The pattern is
+consistent with structural predictors carrying genuinely additional
+information beyond what is encoded in equivalised disposable income.
+
+\subsection{Cost specification sensitivity}\label{sec:cost}
+
+We re-run all five baseline scenarios under the uniform-cost
+specification (option a). Table~\ref{tab:cost} reports the comparison
+side-by-side. The qualitative ranking is preserved across the cost
+specification. For \texttt{vuln\_any}, the PMT improvement remains
+statistically significant under uniform cost (intervals do not overlap
+in EI or coverage), with magnitudes within $\pm 2$ percentage points of
+the heterogeneous-cost case. For \texttt{vuln\_strict}, the magnitudes
+are also similar across cost specifications, but the wider intervals
+(driven by the small number of positives) cause some overlap with the
+income baseline in both specifications.
+
+\begin{table}[t]
+\centering
+\caption{Cost-specification sensitivity (test 2025, all values are
+sample-weighted percentages with 95\% bootstrap confidence intervals).
+Cost (b): heterogeneous per-household subsidy following statutory caps
+and PVPC price. Cost (a): uniform cost equal to the average subsidy of
+the target population.}\label{tab:cost}
+\small
+\begin{tabular}{llccc}
+\toprule
+Scenario & Cost & EI [95\% CI] & EE [95\% CI] & Coverage [95\% CI] \\
+\midrule
+\multirow{2}{*}{Income $\to$ \texttt{vuln\_any}}
+ & (b) & 63.4 [61.5, 65.2] & 66.5 [64.9, 68.1] & 33.5 [31.9, 35.1] \\
+ & (a) & 63.9 [62.1, 65.6] & 63.9 [62.5, 65.3] & 36.1 [34.7, 37.5] \\
+\midrule
+\multirow{2}{*}{PMT $\to$ \texttt{vuln\_any}}
+ & (b) & 58.4 [56.2, 60.4] & 60.7 [59.1, 62.4] & 39.3 [37.6, 40.9] \\
+ & (a) & 59.2 [57.0, 61.0] & 59.2 [57.6, 60.7] & 40.8 [39.3, 42.4] \\
+\midrule
+\multirow{2}{*}{Income $\to$ \texttt{vuln\_strict}}
+ & (b) & 89.8 [86.6, 92.8] & 90.2 [87.2, 93.0] & 9.8 [7.0, 12.8] \\
+ & (a) & 89.8 [86.6, 92.7] & 89.8 [86.8, 92.5] & 10.2 [7.5, 13.2] \\
+\midrule
+\multirow{2}{*}{PMT-any $\to$ \texttt{vuln\_strict}}
+ & (b) & 84.6 [79.5, 87.8] & 86.1 [81.9, 89.0] & 13.9 [11.0, 18.1] \\
+ & (a) & 83.8 [79.4, 87.5] & 83.8 [80.1, 87.4] & 16.2 [12.6, 19.9] \\
+\midrule
+\multirow{2}{*}{PMT-strict $\to$ \texttt{vuln\_strict}}
+ & (b) & 84.5 [80.3, 88.1] & 86.2 [82.7, 89.4] & 13.8 [10.6, 17.3] \\
+ & (a) & 84.3 [80.4, 88.0] & 84.3 [80.8, 87.8] & 15.7 [12.2, 19.2] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The technical reason for the small magnitude of the cost-specification
+effect is that in the heterogeneous case the cost dispersion across
+households is itself bounded: the statutory consumption caps and the
+flat per-category discount mean that the per-household subsidy varies
+within a relatively narrow band, so the greedy selection ordering by
+score is not strongly perturbed by re-weighting through cost.
+
+\subsection{External robustness: the EU-SILC indicator}\label{sec:eurostat}
+
+Table~\ref{tab:eurostat} reports the comparison against the official
+EU-SILC material-deprivation indicator \texttt{vuln\_eurostat}. Recall
+that the PMT was trained on \texttt{vuln\_any} only; the evaluation
+against \texttt{vuln\_eurostat} thus tests out-of-target generalisation.
+
+\begin{table}[t]
+\centering
+\caption{External robustness: comparison against the EU-SILC
+material-deprivation indicator \texttt{vuln\_eurostat} (test 2025,
+heterogeneous cost). 95\% bootstrap CIs from 1\,000 replicates. The PMT
+is trained on \texttt{vuln\_any}; this is an out-of-target evaluation.}\label{tab:eurostat}
+\small
+\begin{tabular}{lccc}
+\toprule
+Selection rule & EI [95\% CI] & EE [95\% CI] & Coverage [95\% CI] \\
+\midrule
+Income, ascending      & 79.1 [76.3, 81.7] & 80.9 [78.5, 83.0] & 19.1 [17.0, 21.5] \\
+Structural PMT         & \textbf{69.8 [65.9, 72.7]} & \textbf{73.0 [69.7, 75.6]} & \textbf{27.0 [24.4, 30.3]} \\
+\midrule
+$\Delta$ (PMT $-$ Income) & $-9.3$ pp $^{\ast}$ & $-7.9$ pp $^{\ast}$ & $+7.9$ pp $^{\ast}$ \\
+\bottomrule
+\end{tabular}
+\medskip\\
+\footnotesize Note: $^{\ast}$ indicates non-overlapping 95\%
+confidence intervals between rules.
+\end{table}
+
+The improvement is larger than against the in-target indicator: the PMT
+delivers a 7.9-percentage-point coverage gain (from 19.1\% to 27.0\%)
+and a 9.3-percentage-point inclusion-error reduction. Confidence
+intervals do not overlap on any metric. The cross-target ROC-AUC of the
+PMT against \texttt{vuln\_eurostat} is 0.789, exceeding the AUC of pure
+income ranking (0.736) by a margin similar to the in-target gap.
+
+The implication is that the structural variables capture an underlying
+dimension of vulnerability that generalises across the conceptual
+distance between the broad self-reported indicator (HH050 OR HS021) and
+the official EU-SILC composite, which incorporates several
+non-energy-related deprivation items. From a policy-design perspective
+this is reassuring: a BSE eligibility rule informed by the PMT would
+also improve targeting against the indicator that Eurostat publishes for
+international comparison, even though that indicator was not used in
+training.
+
+\subsection{Internal robustness: rare-event target}\label{sec:strict}
+
+Table~\ref{tab:strict} compares the income rule, the PMT trained on
+\texttt{vuln\_any}, and a separate PMT trained directly on the strict
+target, all evaluated against \texttt{vuln\_strict} (3.6\% prevalence in
+training, 2.9\% in test). The PMT improves coverage by approximately 4
+percentage points over the income baseline, but the small number of
+positives in the test set (852) yields wider confidence intervals and
+the gain is not statistically distinguishable from the baseline at the
+95\% level. Critically, the PMT trained on \texttt{vuln\_strict}
+performs essentially identically to the PMT trained on \texttt{vuln\_any}
+(13.8\% vs 13.9\% coverage), indicating that the smaller positive class
+in the strict-target training pool (2\,886 positives versus 17\,499 for
+\texttt{vuln\_any}) erodes the gain from target-specific training. The
+practical lesson is that for rare targets it is preferable to train on a
+broader related target and evaluate against the rare one, rather than
+attempt direct training and incur the variance penalty of small samples.
+
+\begin{table}[t]
+\centering
+\caption{Internal robustness: comparison against the strict
+intersection target \texttt{vuln\_strict} (test 2025, heterogeneous
+cost). 95\% bootstrap CIs from 1\,000 replicates.}\label{tab:strict}
+\small
+\begin{tabular}{lccc}
+\toprule
+Selection rule & EI [95\% CI] & EE [95\% CI] & Coverage [95\% CI] \\
+\midrule
+Income, ascending           & 89.8 [86.6, 92.8] & 90.2 [87.2, 93.0] & 9.8 [7.0, 12.8] \\
+PMT trained on \texttt{vuln\_any}    & 84.6 [79.5, 87.8] & 86.1 [81.9, 89.0] & 13.9 [11.0, 18.1] \\
+PMT trained on \texttt{vuln\_strict} & 84.5 [80.3, 88.1] & 86.2 [82.7, 89.4] & 13.8 [10.6, 17.3] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Which features carry the targeting signal?}\label{sec:coefs}
+
+Inspection of the standardised logit coefficients clarifies the
+substantive contribution of each predictor to the targeting signal.
+For the PMT trained on \texttt{vuln\_any}, the coefficient with the
+largest negative magnitude is the dummy for tertiary education
+(ISCED~500) of the household reference person ($-0.73$ in standardised
+units), followed by the unemployment dummy in PL032 ($+0.56$), the
+single-adult-with-children typology of HX060 ($+0.53$), and ownership
+without mortgage in HH021 ($-0.46$). Educational attainment, activity
+status, and country of birth---the three predictors whose
+cross-edition normalisation was non-trivial---together account for
+approximately 48\% of the total absolute coefficient mass, dominating
+the simpler demographic and dwelling controls.
+
+For the PMT trained on \texttt{vuln\_strict}, the rank order of the
+top features is similar but with shifted magnitudes: tertiary
+education has an even larger negative coefficient ($-1.00$),
+ownership without mortgage tightens to $-0.89$, and the single-adult
+typology of HX060 reaches $-0.83$. The signs are consistent with the
+substantive interpretation that strict energy poverty is concentrated
+in renters and small adult households without tertiary education, and
+that the structural protection afforded by mortgage-free ownership
+operates as a strong negative predictor at the intersection of both
+deprivation indicators. No single coefficient saturates the model
+(the maximum absolute value is around 1 in standardised units), so
+the ranking is not driven by a single dominant feature but by the
+joint contribution of the structural variables.
+
+\subsection{Methodological finding: temporal instability of the
+expenditure-share indicator}\label{sec:tee}
+
+We close the results section with a methodological finding that
+emerged from a fourth sensitivity exercise. Following the French and
+British literature \citep{boardman2010}, we constructed an
+expenditure-effort indicator \texttt{vuln\_TEE}, defined as
+$(\text{estimated annual electricity expenditure} / \text{equivalised
+disposable income}) > 0.10$ jointly with equivalised income below the
+30th percentile of the edition. The intent was to evaluate the PMT
+against this complementary definition.
+
+The test failed at a pre-registered prevalence gate. The
+sample-weighted prevalence of \texttt{vuln\_TEE} drops monotonically
+across the four editions: 9.5\% in 2022, 3.3\% in 2023, 1.5\% in 2024
+and 1.2\% in 2025. The 2025 test edition contains only 271 positive
+households (sample) of \num{29218}, yielding a prevalence of 1.2\% that
+falls below the bottom of the [3\%, 12\%] range we required for stable
+bootstrap inference. We therefore did not run the bootstrap evaluation
+of the PMT against this target.
+
+The cause is identifiable. The estimated electricity expenditure
+$\hat E_i$ is computed as the product of household consumption (estimated
+from household size, time-invariant within a household across editions
+and largely time-invariant across editions in the population
+distribution) and the average annual PVPC price $p(\tau)$. The PVPC
+collapsed from 0.281 \euro/kWh in 2022 to 0.130 \euro/kWh in 2025
+\citep{miteco2025}, while equivalised disposable income rose by
+approximately 23\% in nominal terms over the same period, jointly
+producing a roughly fivefold reduction in the ratio. The
+\texttt{vuln\_TEE} indicator is therefore highly sensitive to wholesale
+electricity price levels, and a definition that classifies a structurally
+similar household as ``energy-poor'' in 2022 but not in 2024 is poorly
+suited to the multi-year evaluation of energy policy.
+
+The pairwise sample-weighted correlations of \texttt{vuln\_TEE} with the
+three other targets are also weak, between $+0.10$ and $+0.13$,
+substantially below the correlations among the three non-ratio targets
+(typically above $+0.20$). The combined evidence---collapsing prevalence
+under price normalisation and weak correlation with deprivation-based
+targets---suggests that the expenditure-share family of indicators
+should be deflated by a price index when used in studies that span
+multiple wholesale-price regimes. This recommendation has direct
+implications for the design of the EU Social Climate Fund (operating
+from 2027 alongside ETS2), where a stable indicator is needed for
+cross-country and inter-temporal allocation.
+
+% =============================================================================
+\section{Discussion}\label{sec:disc}
+% =============================================================================
+
+\subsection{Policy implications}
+
+The results provide a quantitative basis for one of the recurrent
+recommendations of the Spanish energy-poverty debate: that the
+eligibility rule of the BSE should incorporate structural variables
+beyond the income test. Under the optimistic counterfactual that the
+budget is allocated greedily by an income-only rule with universal
+take-up (a level of administrative efficiency well above current
+take-up rates), the simulation suggests that approximately 67\% of
+self-reported energy-poor households would still go uncovered. The
+structural PMT reduces this exclusion gap by 5.8 percentage points and
+delivers a similar reduction in inclusion error, translating into a
+budget that buys more targeting accuracy at no additional fiscal cost.
+
+The recommendation should be measured rather than transformative.
+The improvement is real and statistically robust, but its magnitude is
+bounded: the residual exclusion error remains above 60\% even under the
+PMT, consistent with the underlying ROC-AUC of approximately 0.71. This
+ceiling is partly intrinsic---the energy-poverty target is noisy at the
+household level, with a substantial share of households reporting
+deprivation despite being in higher income deciles for transient
+reasons---and partly indicative of the limits of any cross-sectional
+classifier built on a fixed predictor set. The right framing is therefore
+``complementing'' rather than ``replacing'' the income test. A practical
+proposal would be to maintain the IPREM-based income gate as a necessary
+condition (preserving the core distributional logic of the BSE) but
+introduce a structural-PMT score as a sufficient condition for a subset
+of additional cases that the income gate would currently miss.
+
+The implementation cost of such a hybrid rule is modest. Educational
+attainment is recoverable from municipal registers; main activity status
+is observable in Social Security records; dwelling vintage and tenure
+are in the cadastre; household structure is in the padr\'on. Most of
+these registers are already cross-walked with AEAT income data through
+the household applicant authorisations that current BSE applicants
+sign. The marginal administrative cost of evaluating a 13-variable PMT
+score against existing register information is, on the basis of
+comparable cross-walks performed by the IMV (\textit{Ingreso M\'inimo
+Vital}) since 2020, low and one-off.
+
+\subsection{Limitations}\label{sec:limits}
+
+Five limitations bound the interpretation. First, the ECV does not
+observe household electricity expenditure directly. The cost
+specification underlying the budget calibration is necessarily
+modelled, using a fixed consumption-by-household-size function and the
+average annual PVPC price. As shown in Section~\ref{sec:cost}, the
+qualitative ranking of the rules is invariant to the specification of
+this cost, but the precise budget magnitude in absolute euros should be
+read with this caveat in mind.
+
+Second, the targets are based on self-reported indicators (HH050,
+HS021). Self-reported deprivation is subject to recall and stigma
+biases that may differ across socio-demographic groups; these biases
+would affect the level of the targets but, as long as they do not
+correlate strongly with the predictors, would not directly bias the
+relative comparison between rules. The corroboration via the EU-SILC
+official composite (Section~\ref{sec:eurostat}), which mixes
+energy-related and other deprivation items, provides partial
+reassurance.
+
+Third, the absence of a public persistent household identifier in the
+ECV cross-sectional release prevents group-based cross-validation. We
+mitigate this through a strict temporal split (2022--2024 train, 2025
+test), but residual leakage from the rotating-panel structure of the
+ECV cannot be fully eliminated. The fact that out-of-fold and test AUCs
+agree closely (0.712 vs 0.714 against \texttt{vuln\_any}) suggests that
+the leakage is not driving the result, but a stricter test would
+require access to the longitudinal ECV file, which is not in the
+public release.
+
+Fourth, the analysis is ex-ante and does not capture endogenous
+behavioural responses to a rule change: take-up may differ across
+rules, and households may sort their reported characteristics in
+response to the rule. The classical evidence on PMT-based programmes
+\citep{coady2004,brown2018} suggests that such manipulation is bounded
+when the predictors are externally verifiable, which is the case here
+by construction, but quantifying the residual response would require
+either a randomised pilot or an exogenous variation in eligibility
+that is not present in our data.
+
+Fifth, the BSE marker in the ECV (HS022) records receipt of \emph{any}
+public utility-bill discount, not specifically the BSE on electricity.
+This is the same limitation faced by \citet{collado2024} and we inherit
+it: receipt of the gas thermal bonus (\textit{bono social t\'ermico})
+or of regional energy-poverty supplements would also classify a
+household as recipient. As long as our analysis does not condition on
+HS022 directly (it does not, since HS022 is a current-bonus marker
+explicitly excluded from the predictor set), this affects only the
+prevalence of recipients in descriptive statistics and not the validity
+of the rule comparison.
+
+\subsection{Comparison with previous Spanish microsimulation}
+
+The four published evaluations of the BSE, summarised in
+Section~\ref{sec:bse}, are ex-post: they take the existing rule and the
+realised population of recipients as given. \citet{garcia2021} estimate
+small effects on energy-poverty headcount; \citet{bagnoli2022} document
+near-zero behavioural response; \citet{cadaval2022} report
+non-monotonic distributional incidence; \citet{llorca2025} provide a
+welfare evaluation. Our findings are complementary rather than
+competing. The convergent message of the four ex-post evaluations is
+that the implementation of the BSE produces only modest welfare gains
+relative to its budget, and that this is partly a problem of the
+rule's design (not only of its administration). Our ex-ante
+counterfactual isolates the design dimension: even under the best
+implementation imaginable (the greedy budget allocation with
+universal take-up), the income-only rule leaves substantial coverage
+on the table that a structural PMT could recover. The two strands of
+evidence together imply a stronger overall recommendation than either
+alone supports.
+
+\subsection{The PMT critique and its boundary in this setting}
+
+A natural objection, well developed in the developing-country
+literature \citep{brown2018}, is that proxy-means tests deliver only
+modest accuracy gains over simpler categorical or income-based rules
+and that their administrative complexity may not be justified by the
+marginal targeting improvement. The argument is empirically grounded:
+in a panel of African countries \citet{brown2018} document that PMTs
+explain only a moderate share of the variance in consumption,
+implying high residual mistargeting even in optimised models. Two
+features of the present setting bound the relevance of this critique.
+
+First, our target is not income (or its consumption proxy) but
+observed energy deprivation, which has a different and partly
+non-overlapping correlate structure. The PMT is therefore not asked
+to forecast an income variable that an income-based rule could
+forecast directly; rather, it is asked to add information beyond
+income about a target conceptually distinct from income. The 5.8 to
+7.9 percentage-point coverage gains we report are not large in
+absolute terms, but they are statistically robust improvements
+\emph{over} an income rule, not improvements over a hypothetical
+oracle access to income.
+
+Second, the administrative implementation cost of the PMT in our
+setting is unusually low. Unlike in the developing-country settings
+that motivate the \citet{brown2018} critique---where data collection
+itself is the binding constraint and the PMT requires a household
+survey---the predictors we use are already collected by Spanish
+public administrations for other purposes. The marginal cost of
+adding a 13-variable score evaluation to the BSE eligibility check is
+small relative to the existing AEAT cross-walk, and the predictors
+are externally verifiable, limiting the manipulation incentive
+emphasised by \citet{coady2004}. The trade-off curve is therefore
+shifted favourably relative to the canonical developing-country case.
+
+\subsection{International context}
+
+Spain's design choice---a vertical price subsidy with a categorical
+eligibility rule---is not the only template available in Europe.
+France's Ch\`eque \'Energie operates through a single-criterion income
+rule (revenu fiscal de r\'ef\'erence per consumption unit) coupled with
+a fixed annual transfer that the household uses against any energy
+bill. The Cour des Comptes \citeyearpar{courdescomptes2022} reports
+inclusion of approximately 50\% of the vulnerable population and a 25\%
+share of the budget reaching households outside the strict eligibility
+threshold. \citet{anquetin2026} estimates that 34.6\% of the gap is
+attributable to administrative friction (eligible households that never
+apply). These findings are consistent with our diagnosis for Spain in
+two respects. First, even the cleanest single-criterion income rule
+delivers substantial under-coverage when the underlying target is
+energy-related deprivation rather than income. Second, the residual
+mistargeting is substantially driven by administrative friction rather
+than by the statistical properties of the rule itself. The implication
+is that improvements on either margin---rule design and administrative
+process---are likely to be approximately additive.
+
+Our methodological finding on the instability of the expenditure-share
+indicator (Section~\ref{sec:tee}) extends a caution well beyond the
+Spanish setting. As the EU Social Climate Fund (ETS2 from 2027) and
+similar instruments increasingly require comparable energy-poverty
+indicators across countries and over time, definitions of the form
+``energy expenditure share above a threshold'' will be exposed to
+common-cause variation in wholesale prices and exchange-rate-driven
+income fluctuations. A price-deflated version of the same indicator,
+or---preferably---a deprivation-based indicator anchored to observed
+outcomes, is more robust to this class of variation.
+
+A final point concerns the broader theoretical framing. The classical
+result of \citet{atkinsonstiglitz1980} on the dominance of direct
+transfers over price subsidies, combined with the empirical finding
+of \citet{bagnoli2022} on near-zero elasticity at the relevant
+margin, would in principle support replacing the BSE entirely with a
+cash transfer of equivalent fiscal cost. The present paper takes a
+deliberately less radical position. We hold the price-subsidy
+instrument constant and ask whether its eligibility rule can be
+improved within the existing institutional template. The reason is
+practical: the BSE is administratively embedded in the regulated
+electricity market, the recovery mechanism is sectoral rather than
+general-fund, and the political economy of replacing a 17-year-old
+instrument with a new cash transfer is non-trivial. Improving the
+targeting of the existing instrument is the marginal reform within
+reach in the short run, and it is the reform our results inform. The
+larger structural-substitution debate remains open and would benefit
+from a separate quantitative analysis that we leave for future work.
+
+% =============================================================================
+\section{Conclusion}\label{sec:conc}
+% =============================================================================
+
+This paper has provided the first ex-ante microsimulation of alternative
+eligibility rules for Spain's Bono Social El\'ectrico, using the four
+most recent editions of the Survey on Income and Living Conditions
+($n=\num{110056}$ households). The methodological pivot is to define
+energy vulnerability through observed deprivation indicators rather than
+income thresholds, breaking the tautology that has limited previous
+proxy-means tests of the BSE and allowing a clean test of the marginal
+information content of structural predictors beyond income. Under a
+fixed budget calibrated to cover the energy-poor population, a
+13-variable logit PMT improves coverage of self-reported energy-poor
+households by 5.8 percentage points over pure income ranking, with
+non-overlapping 95\% bootstrap confidence intervals; the gain rises to
+7.9 percentage points against the official EU-SILC material-deprivation
+indicator. The result is robust to the specification of the per-household
+cost and survives, with reduced statistical power, the comparison
+against a strict intersection target.
+
+The implication for policy is measured rather than transformative. The
+PMT improvement is real, statistically robust, and applies to predictors
+already available in administrative registers cross-walked with AEAT
+income data, so the marginal implementation cost is low. The right
+framing is to complement, not replace, the income gate of the BSE with
+a structural score that recovers a portion of the eligible population
+that the income test currently misses. The residual exclusion error,
+which remains above 60\% under any rule we evaluate, indicates that the
+limits of cross-sectional targeting on observable predictors are real
+and should temper expectations of any single-instrument intervention.
+
+A secondary methodological finding has implications beyond Spain. The
+French-style expenditure-effort indicator (energy spending share above
+10\% of income) collapses in prevalence between 2022 and 2025, driven
+by the volatility of wholesale electricity prices and the catch-up of
+nominal incomes in the post-pandemic period. A definition that
+classifies a structurally similar household as energy-poor in one year
+but not in the next is unsuitable for multi-year evaluation, and
+particularly unsuitable as a basis for the inter-temporal and
+cross-country allocation that instruments such as the EU Social Climate
+Fund will require from 2027. Either price-deflated ratios or
+deprivation-based composites are the preferable foundations.
+
+Three avenues for future work are worth flagging. First, the
+absence of a public persistent household identifier in the ECV
+prevents a fully clean test of the temporal-stability properties of
+the PMT; access to the longitudinal ECV file (currently restricted)
+would allow group-based cross-validation and a direct estimate of
+within-household persistence of the predicted score. Second, the
+counterfactual exercise abstracts from take-up: the comparison of
+selection rules assumes universal application by eligible households,
+whereas in practice non-take-up is a major source of the observed
+under-coverage, and a full welfare evaluation would have to model the
+joint determination of eligibility-rule design and application
+behaviour. Third, the international comparability of the result
+remains an open question; replicating the exercise on the EU-SILC
+microdata for France, Germany or Italy, with target definitions
+harmonised to the EPAH framework, would clarify whether the marginal
+information content of structural predictors above income holds
+across institutional settings or is specific to the Spanish welfare
+architecture. The methodological scaffolding developed here---targets
+defined independently of predictors, ex-ante budget calibration,
+bootstrap inference under temporal split---transfers
+straightforwardly to those settings.
+
+% =============================================================================
+% References
+% =============================================================================
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}
