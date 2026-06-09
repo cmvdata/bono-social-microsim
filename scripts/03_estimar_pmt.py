@@ -5,8 +5,10 @@ cada uno), evalúa sobre la última edición ECV y guarda:
     - output/tablas/tabla_5_diagnostico_pmt.csv (8 filas: 6 modelos + 2 benchmarks)
     - data/processed/modelos_pmt.pkl (modelos entrenados para 04_simular_escenarios.py)
 
-El modelo de cabecera del paper es la regresión logística con regularización L2,
-entrenada con DB090 como sample_weight.
+⚠️  DIAGNÓSTICO SECUNDARIO: entrena contra el target de RENTA (vulnerable =
+renta < P30), que es tautológico (ver src/modelo_pmt.py). La tabla_5 que
+genera NO se cita en el paper. El modelo TITULAR (target vuln_any energético,
+renta prohibida) está en src/targeting_budget_comparison.py.
 
 Uso:
     python scripts/03_estimar_pmt.py

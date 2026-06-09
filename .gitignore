@@ -40,6 +40,9 @@ paper/*.toc
 paper/*.bbl
 paper/*.blg
 paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.spl
 
 # Claude Code local
 .claude/

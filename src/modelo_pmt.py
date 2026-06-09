@@ -1,5 +1,13 @@
 """
-Proxy Means Testing (PMT) en dos especificaciones × tres algoritmos.
+Proxy Means Testing (PMT) — DIAGNÓSTICO SECUNDARIO con target de RENTA.
+
+⚠️  Este módulo entrena contra `vulnerable = renta < P30` y funciona como
+    baseline TAUTOLÓGICO: el PMT aprende el corte de renta que define el
+    propio target (por eso PMT-X, que añade el decil de renta, da AUC=1.0).
+    NO es el modelo de cabecera del paper. El modelo titular —target
+    `vuln_any` energético, con la renta PROHIBIDA como predictor— vive en
+    src/targeting_budget_comparison.py. Su salida (tabla_5_diagnostico_pmt)
+    NO se cita en el manuscrito; se conserva solo como contraste interno.
 
 Especificaciones:
     - PMT-A (administrativo): variables observables sin requerir consulta
@@ -7,7 +15,7 @@ Especificaciones:
     - PMT-X (ampliado): PMT-A + decil de renta equivalente.
 
 Algoritmos:
-    - Logistic Regression L2 (MODELO PRINCIPAL del paper).
+    - Logistic Regression L2 (baseline tautológico; NO es el modelo titular).
     - Random Forest (sensibilidad).
     - Gradient Boosting (sensibilidad).
 
